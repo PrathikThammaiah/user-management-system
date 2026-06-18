@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile &middot; Userbase</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="/" class="brand">Userbase</a>
+    <div class="nav-links">
+      <a href="#" class="nav-link" id="logoutLink">Log out</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="card" id="card">
+      <div class="spinner">Loading profile...</div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    const card = document.getElementById('card');
+
+    function initials(name) {
+      return name
+        .split(' ')
+        .map((part) => part[0])
+        .join('')
+        .slice(0, 2)
+        .toUpperCase();
+    }
+
+    function formatDate(isoString) {
+      const d = new Date(isoString);
+      return d.toLocaleString();
+    }
+
+    async function loadProfile() {
+      if (!getToken()) {
+        window.location.href = '/login.html';
+        return;
+      }
+
+      try {
+        const data = await apiRequest('/users/profile');
+        const user = data.user;
+
+        card.innerHTML = `
+          <div class="avatar">${initials(user.name)}</div>
+          <h1 style="text-align:center;">${user.name}</h1>
+          <p class="subtitle" style="text-align:center;">${user.email}</p>
+          <div class="profile-row">
+            <span class="label">User ID</span>
+            <span class="value">${user.id}</span>
+          </div>
+          <div class="profile-row">
+            <span class="label">Name</span>
+            <span class="value">${user.name}</span>
+          </div>
+          <div class="profile-row">
+            <span class="label">Email</span>
+            <span class="value">${user.email}</span>
+          </div>
+          <div class="profile-row">
+            <span class="label">Joined</span>
+            <span class="value">${formatDate(user.created_at)}</span>
+          </div>
+        `;
+      } catch (err) {
+        // Token missing/expired/invalid -> send back to login.
+        clearToken();
+        window.location.href = '/login.html';
+      }
+    }
+
+    document.getElementById('logoutLink').addEventListener('click', (e) => {
+      e.preventDefault();
+      clearToken();
+      window.location.href = '/login.html';
+    });
+
+    loadProfile();
+  </script>
+</body>
+</html>

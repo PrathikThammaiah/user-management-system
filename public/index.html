@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Userbase</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+  <nav>
+    <a href="/" class="brand">Userbase</a>
+    <div class="nav-links">
+      <a href="/login.html" class="nav-link">Log in</a>
+      <a href="/signup.html" class="nav-link">Sign up</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="hero">
+      <h1>Simple, secure user accounts</h1>
+      <p>Sign up, log in, and view your profile &mdash; backed by a JWT-authenticated API and a SQLite database.</p>
+      <div class="actions">
+        <a href="/signup.html" class="primary">Get started</a>
+        <a href="/login.html" class="secondary">Log in</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    // If already logged in, skip the landing page and go straight to the profile.
+    if (getToken()) {
+      window.location.href = '/profile.html';
+    }
+  </script>
+</body>
+</html>
